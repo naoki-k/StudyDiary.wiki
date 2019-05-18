@@ -1,29 +1,35 @@
 ---
 ---
-## 📖プログラミング言語
+📖プログラミング言語
+---
 　🌱 [Ruby](#)  
 　🌱 [Java](#)  
 　🌱 [Python](#)  
 　🌱 [Swift](#)    
 
-## 📖 WEB 
+📖 WEB 
+---
 　🌱 [媒体知識](#)  
 　🌱 [Ruby on Rails](#)    
 　🌱 [HTML&CSS](#)    
 
-## 📖 アプリ
+📖 アプリ
+---
 　🌱 [媒体知識](#)  
 　🌱 [Android Java](#)  
 　🌱 [iOS Swift](#)  
 
-## 📖 コマンドライン
+📖 コマンドライン
+---
 　🌱 [CommandLine](#) 
 
-## 📖 DB,API
+📖 DB,API
+---
 　🌱 [SQL](#)  
 　🌱 [Rails API](#) 
 
-## 📖 ツール
+📖 ツール
+---
 　🌱 [git](#)   
 　🌱 [Github](#)   
 　🌱 [atom](#)  
