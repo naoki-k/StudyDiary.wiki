@@ -58,9 +58,9 @@
 
 📖 ツール
 ---
-　🌱 [git](#)   
+　🌱 [git](🌱git)   
 
-　🌱 [Github](#)   
+　🌱 [Github](🌱Github)   
 
 　🌱 [atom](#)  
 
