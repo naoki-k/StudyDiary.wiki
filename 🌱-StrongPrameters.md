@@ -5,13 +5,19 @@
 
 # 👀簡単に見ていく
 
-## StrongParametersとは①
+___
+
+## 🗒StrongParametersとは①
 > StrongParameters は, require と permit からなる Action Controller のパラメータです。
 
-## 何ができるか
+___
+
+## 🗒何ができるか
 > ユーザから意図しない構造で渡ってきたパラメータに対して、コントローラおよび早期の段階で例外として処理できます。
 
-## 挙動
+___
+
+## 🗒挙動
 
 ### require
 
@@ -46,14 +52,18 @@ params.permit(:name)
 # => {"name"=>"Bob"}
 ```
 
-## コントローラで使う
+___
+
+## 🗒コントローラで使う
 `ActionController` の `params` に対して使える。
 
 **利用例:** `params.require(:person).permit(:name, :age)`
 
 読み解くと、 `:person` が無ければ例外を出し、 `:name` と `:age` 以外のパラメータがあれば例外を出す。
 
-## コントローラ以外で使う
+___
+
+## 🗒コントローラ以外で使う
 > ActionController::Parameters というクラスがコントローラにおける params をラップしているクラス
 
 と言うことで、このクラスを使えばコントローラ外でも使える。
@@ -64,7 +74,9 @@ params = ActionController::Parameters.new(raw_params)
 params.require(:user).permit(:name, :email)
 ```
 
-## JSONがネストしているとき
+___
+
+## 🗒JSONがネストしているとき
 **JSON**
 ```ruby
 {user:{name: 'taro', friend: {name: 'jiro', email: 'jiro@example.com'}}}
@@ -75,7 +87,9 @@ params.require(:user).permit(:name, :email)
 params.require(:user).permit(:name, friend: [:name, :email])
 ```
 
-## 許可していないパラメータで例外を出す
+___
+
+## 🗒許可していないパラメータで例外を出す
 デフォルトでは、permitしていないパラメータは無視される。  
 ログには、 `Unpermitted parameters:` が出力される。
 
@@ -86,32 +100,46 @@ params.require(:user).permit(:name, friend: [:name, :email])
 config.action_controller.action_on_unpermitted_parameters = :raise
 ```
 
-## 全てのパラメータを許可する
+___
+
+## 🗒全てのパラメータを許可する
 
 ```ruby
 # デフォルトでは false
 config.action_controller.permit_all_parameters = true
 ```
 
-# 深掘り
+___
 
-## StrongParametersとは②
+# 👀深掘り
+
+___
+
+## 🗒StrongParametersとは②
 > strong_parameters とは、mass assignment で余計なパラメータをモデルの属性にセットさせないための新しい仕組みです。Rails 4.0 からはこれが標準になります。Rails2.x と 3.x はattr_accessibleやattr_protectedなどで似たような機能が提供されていましたが、これだと管理が煩雑になるケースがありました。
 
 >2012年の3月くらいにGitHub が mass assignment の脆弱性を突かれたことで 、この問題をどうにかしようという流れが起き、最終的に strong_parameters が作られるという経緯を辿りました。
 
-## mass assignmentとは
+___
+
+## 🗒mass assignmentとは
 モデルのインスタンスに一度に複数のパラメータを設定すること。
 
-## mass assignmentの脆弱性
+___
+
+## 🗒mass assignmentの脆弱性
 ユーザーに変更されたくない隠し属性がある場合、formのフィールドを作らなければその属性が送られてくることは無い。  
 しかし、ブラウザ(form)を介さないリクエストで属性を渡されてしまうと、変更を許してしまう。
 
-## StrongParameter前の脆弱性対策
+___
+
+## 🗒StrongParameter前の脆弱性対策
 `attr_accessible` `attr_protected`  
 この2つの機能で、モデル内で脆弱性対策をしていた。
 
-## 内部実装　
+___
+
+## 🗒内部実装　
 独立したgemとして存在するみたい [Github](https://github.com/rails/strong_parameters)
 
 `ActionController::StrongParameters` の中身⬇️  
@@ -188,7 +216,9 @@ alias :required :require
 同様の挙動をさせる方法を想像することはできるけど、  
 思った以上に気が利いてて面白いなー。
 
-# References
+___
+
+# 📚References
 
 1. [RailsのStrongParametersと友だちになった](https://qiita.com/staka121/items/b564e980fb1ae51a462e)
 2. [Rails4 の Strong Parameters でリクエストパラメータを検証する](https://www.techscore.com/blog/2013/01/29/rails4-%E3%81%AE-strong-parameters-%E3%81%A7%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E3%82%92%E6%A4%9C%E8%A8%BC%E3%81%99%E3%82%8B/)
