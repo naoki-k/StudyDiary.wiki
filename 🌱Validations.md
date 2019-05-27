@@ -225,6 +225,8 @@ def validates(*attributes)
 end
 ```
 
+`key = "#{key.to_s.camelize}Validator"` ここで探しに行ってそう
+
 activemodel/validations/with.rb
 
 ```ruby
