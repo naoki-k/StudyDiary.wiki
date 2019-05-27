@@ -27,6 +27,33 @@ ___
 
 ___
 
+## 🗒使い方①(共通Validatorを指定する)
+
+```ruby
+validates :content, presence: true, length: { maximum: 140 }
+```
+
+___
+
+## 🗒使い方②(メソッドのシンボルを渡す)
+
+そのクラス特有のバリデーションをする場合。
+
+```ruby
+validate  :picture_size
+
+  private
+
+    # アップロードされた画像のサイズをバリデーションする
+    def picture_size
+      if picture.size > 5.megabytes
+        errors.add(:picture, "should be less than 5MB")
+      end
+    end
+```
+
+___
+
 ## 🗒モデルのバリデーションとStrongParameters
 
 railsは、 `Skinny Controller, Fat Model` の精神でコーディングをする。  
@@ -79,6 +106,16 @@ ___
 
 ```ruby
 validates :username, presence: true, on: :create
+```
+
+___
+
+## 🗒トリガーを引く
+
+valid?メソッドでトリガーを引くことができる。
+
+```ruby
+モデルオブジェクト.valid?
 ```
 
 ___
