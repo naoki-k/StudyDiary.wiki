@@ -129,6 +129,9 @@ end
 
 ## 🗒内部実装
 
+概要:
+validateメソッドがコールバックを作る。  
+validationsメソッドがvalidates_withメソッドを介し、validateメソッドを呼ぶ。引数はProc。
 
 activemodel/validations.rb
 
