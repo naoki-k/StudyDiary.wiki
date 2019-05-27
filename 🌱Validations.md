@@ -277,6 +277,10 @@ class PresenceValidator < EachValidator # :nodoc:
 end
 ```
 
+それぞれのValidatorは難しいことをしていない。  
+validateやvalidatesでメソッドのシンボルを探し、コールバックを作成してる。  
+シンボルがあれば、オブジェクトからsendメソッドなどで呼び出せる。
+
 # 📚Relations
 
 
